@@ -9,7 +9,7 @@
 - [CoGAPS Bioconductor package](https://bioconductor.org/packages/CoGAPS){target="_blank"}
 - [PyCoGAPS GitHub repository](https://github.com/FertigLab/pycogaps){target="_blank"}
 - [SingleCellExperiment documentation](https://bioconductor.org/packages/SingleCellExperiment){target="_blank"}
-- [AnnData documentation](https://anndata.readthedocs.io/){target="_blank"}
+- [AnnData documentation](https://anndata.scverse.org/en/stable/){target="_blank"}
 
 The Open Case Studies approach is described in the OCS model paper [@wright2023openCaseStudies]. The biological, methodological, and software sources used in this case study are cited where they support a specific claim and are collected in the References section below.
 
