@@ -1,5 +1,7 @@
 Aliquot: |
   One portion of a sample split from the same original material.
+Amplification: |
+  Making many DNA copies to provide enough material for sequencing. Copies made from the same labeled cDNA retain its cell barcode and molecular identifier, so software can avoid counting those copies as separate captured RNA molecules.
 AnnData: |
   A Python data structure for annotated single-cell data, commonly used by Scanpy and PyCoGAPS workflows.
 Antigen presentation: |
@@ -32,6 +34,8 @@ CoGAPS: |
   A Bayesian nonnegative matrix factorization method used to learn overlapping gene-expression patterns and cell activities.
 Coefficient of variation: |
   A variability measure that divides the standard deviation by the mean, so uncertainty can be interpreted relative to the size of the value being estimated.
+Complementary DNA: |
+  DNA made using RNA as a template, abbreviated cDNA. In this sequencing method, RNA is copied into cDNA before amplification and sequencing.
 Data stewardship: |
   Responsible management and use of data across its full life cycle, including respect for participants, privacy, provenance, access conditions, and future reuse.
 Dendritic cell: |
@@ -56,6 +60,8 @@ Experimental unit: |
   The independent biological unit that receives a condition or contributes a comparison. In this case study, the donor rather than each individual cell is the main experimental unit.
 Flare: |
   A period when disease signs or symptoms become more active.
+Gene annotation: |
+  Information identifying genes and their locations in a reference sequence. Software uses these records to help assign aligned sequencing reads to genes.
 Gene expression: |
   The use of a gene's information to make RNA and, for protein-coding genes, protein. RNA sequencing measures RNA abundance as an indicator of expression, not protein abundance directly.
 Gene expression profile: |
@@ -144,10 +150,20 @@ Quality control: |
   Checks and filters used to remove measurements that are too unreliable for the intended analysis.
 Rank sweep: |
   A planned set of model runs that compares several values of K, usually across multiple seeds or iteration counts, before selecting one model resolution.
+Raw count: |
+  A count before normalization or other transformations. In this UMI-based dataset, it estimates the number of distinct RNA molecules detected for a gene in a cell, not all molecules originally present. A zero means none were detected.
+Reference genome: |
+  A stored representation of an organism's DNA sequence used to locate sequencing reads. It provides a comparison sequence rather than an exact copy of every donor's DNA.
+RNA abundance: |
+  The amount of RNA from a gene in a cell or sample. RNA sequencing estimates this from detected molecules rather than measuring every molecule present.
 RNA (ribonucleic acid): |
   A molecule that cells make from DNA when they use the information in a gene. Measuring how much RNA comes from a gene gives researchers a clue about that gene's activity.
 Selected-model outputs: |
   Saved files from the CoGAPS model used for the main case-study analysis, such as metrics, pattern activities, gene weights, and top-gene tables.
+Sequence alignment: |
+  Comparing sequences to identify matching regions. Here, software compares RNA-derived reads with a reference sequence to help determine where they came from.
+Sequencing read: |
+  A sequence of DNA letters recorded by a sequencing instrument. In this method, some reads contain RNA-derived sequence and others contain barcode and molecular-identifier information. A read is not a complete RNA molecule, and multiple reads can come from the same captured molecule.
 Sign test: |
   A simple paired test that counts how often the direction of change is the same across matched pairs.
 SingleCellExperiment: |
@@ -174,9 +190,13 @@ T cell: |
   An adaptive immune cell type involved in coordinating or carrying out immune responses.
 Top-gene Jaccard: |
   A stability score based on how much two top-gene lists overlap; values closer to 1 mean the lists are more similar.
+Transcriptome: |
+  The collection of RNA transcripts expressed in a cell or sample. A reference transcriptome is a stored set of transcript sequences used to help identify RNA-derived reads; it is not a direct measurement of everything expressed in a particular cell.
 Type I interferon: |
   A subset of interferon cytokines, including IFN-alpha and IFN-beta, that signals through the type I interferon receptor.
 UMAP: |
   A two-dimensional view that places cells with similar expression profiles near one another so broad structure can be inspected visually.
+Unique molecular identifier: |
+  A short DNA label, abbreviated UMI, incorporated into cDNA when captured RNA is copied. Copies made during amplification retain the label. Software uses the UMI together with the cell barcode and gene assignment to estimate distinct captured molecules without counting amplification copies separately.
 Wide format: |
   A table layout where related measurements are spread across multiple columns, such as one column per CoGAPS pattern.

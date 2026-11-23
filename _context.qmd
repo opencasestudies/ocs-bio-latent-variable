@@ -1,11 +1,35 @@
 # **Context**
 ***
 
-{{< glossary "Interferon" display="Interferons" >}} are proteins that cells use to send signals to other cells. {{< glossary "IFN-beta" display="Interferon beta" >}} (IFN-beta) belongs to a family called {{< glossary "Type I interferon" display="type I interferons" >}}, which also includes IFN-alpha. These signals can change the expression of many genes in responding cells [@platanitis2019interferon].
+Earlier in the motivation section, we saw that Kang et al. [-@kang2018multiplexed] explored the {{< glossary "Gene expression" display="gene expression" >}} response to {{< glossary "IFN-beta" >}} by comparing {{< glossary "RNA (ribonucleic acid)" display="RNA" >}} in stimulated and untreated blood immune cells. Here, differences in {{< glossary "RNA abundance" >}} between stimulated and untreated cells help us identify genes responding to IFN-beta. We will first look at how RNA measurements are produced and what we need to consider when comparing conditions. Next, we will connect those measurements to interferon responses and the different immune cells in the Kang experiment. Finally, we will introduce how {{< glossary "CoGAPS" >}} describes patterns across genes and cells, and how biological and experimental evidence helps us interpret those patterns.
 
-In the Kang study, researchers used {{< glossary "Single-cell RNA-seq" display="single-cell RNA sequencing" >}} to measure {{< glossary "RNA (ribonucleic acid)" display="RNA" >}} in individual cells from the stimulated and untreated samples [@kang2018multiplexed]. This is an example of **{{< glossary "Single-cell transcriptomics" display="single-cell transcriptomics" >}}**: studying gene expression one cell at a time rather than averaging it across a mixture of cells. The researchers measured RNA, not the amount of interferon itself.
+## How is RNA abundance measured?
 
-So what would a response to IFN-beta look like in the data? One clue would be finding higher levels of RNA from the same group of genes in stimulated cells than in untreated cells of the same type. In this experiment, we know the researchers added IFN-beta. In blood samples from people with SLE, however, an interferon-related gene expression pattern does not tell us exactly which signal caused it. Understanding how researchers recognize an interferon response will help us interpret both kinds of evidence.
+Using droplet-based {{< glossary "Single-cell RNA-seq" display="single-cell RNA sequencing" >}} (scRNA-seq), RNA is measured in individual cells from the stimulated and untreated samples. The method is designed to isolate individual cells in tiny droplets, where the cells are broken open and their RNA is captured. Captured RNA is copied into {{< glossary "Complementary DNA" display="complementary DNA" >}} (cDNA), which carries a {{< glossary "Cell barcode" display="cell barcode" >}} shared within the droplet and a {{< glossary "Unique molecular identifier" display="unique molecular identifier" >}} (UMI). Researchers make additional copies of the cDNA through {{< glossary "Amplification" display="amplification" >}} to obtain enough material for sequencing. These copies retain the original UMI, allowing software to avoid counting them as separate captured RNA molecules [@zheng2017dropletSequencing].
+
+A sequencing instrument produces {{< glossary "Sequencing read" display="reads" >}}: short sequences of DNA letters recorded from the prepared and amplified cDNA. RNA-derived sequences are {{< glossary "Sequence alignment" display="aligned" >}} to a stored {{< glossary "Reference genome" display="reference genome" >}} or {{< glossary "Transcriptome" display="transcriptome" >}}, using {{< glossary "Gene annotation" display="gene annotations" >}} to help assign them to genes. Software combines these gene assignments with the cell barcodes and UMIs to count distinct captured RNA molecules for each gene in each cell [@cellrangerGeneExpressionAlgorithm].
+
+The result is a table with a {{< glossary "Raw count" display="raw count" >}} for each gene in each cell. Each count estimates how many distinct RNA molecules from that gene were detected in that cell. Some genes have high counts, while others have a count of zero. A zero means that no RNA from that gene was detected, but it does not necessarily mean that none was present. RNA may be missed during capture, conversion into cDNA or sequencing. The counts therefore describe what the experiment detected, rather than a complete inventory of the cell's RNA [@hicks2018singleCellMissingData].
+
+## How do we compare stimulated and untreated cells?
+
+Different types of blood immune cells can express the same gene at different levels. Suppose a gene is usually more strongly expressed in {{< glossary "Monocyte" display="monocytes" >}} than in T cells. If the stimulated sample contains a larger proportion of monocytes, the gene's average expression could be higher in that sample even if neither cell type responded to IFN-beta. To see whether expression changed *within monocytes*, we compare stimulated monocytes with untreated monocytes.
+
+Even within one cell type, we may detect more RNA in one cell than in another. Imagine that we detect 10 RNA molecules from our example gene in an untreated monocyte and 20 in a stimulated monocyte. At first glance, that looks like a twofold increase. But suppose we detected 1,000 molecules across all genes in the first cell and 2,000 in the second. The gene accounts for 1% of the detected RNA in **both** cells. {{< glossary "Library-size normalization" display="Dividing the gene's count by the cell's total count" >}} lets us compare its *relative expression*. In this example, the raw count doubled, but the relative expression did not.
+
+We also know which cells came from each {{< glossary "Donor" display="donor" >}} [@kang2018multiplexed]. This matters because one donor's monocytes may express the gene more strongly than another donor's even without stimulation. Each donor's untreated sample gives us a baseline: we compare the gene's relative expression in their stimulated monocytes with its relative expression in their untreated monocytes. We then look across donors. Does the increase recur in most donors, even if its size varies, or is it mainly seen in one? A single average across all donors would hide that distinction.
+
+```{r}
+#| label: fig-context-condition-comparison
+#| echo: false
+#| fig-cap: "To compare stimulated and untreated samples, compare like cell types, account for how much RNA was detected, and check whether the difference recurs across donors. Values are illustrative, not Kang study results."
+#| fig-alt: "Three examples for one gene. First, changing the mix from three T cells and one monocyte to one T cell and three monocytes raises the gene count from 6 to 10, although each T cell has one count and each monocyte has three. Second, 10 of 1,000 counts in one untreated monocyte and 20 of 2,000 in one stimulated monocyte both equal 1%. Third, the gene's share in each donor's untreated and stimulated monocyte groups is 1% and 1% for A, 2% and 3% for B, and 3% and 4% for C. It increases in two of the three illustrative donor pairs."
+#| out-width: "900px"
+#| out-extra: '.lightbox title=""'
+ottrpal::include_slide(
+  "https://docs.google.com/presentation/d/1OQ8a1OrL5jqyBcUBH1h6Mr03Gus8u6uG/edit#slide=id.p1"
+)
+```
 
 ## Recognizing an interferon response in blood cells {#interferon-beta-and-its-role-in-lupus}
 

@@ -206,3 +206,10 @@ GenePattern
 loadings
 PatternMarkers
 ribonucleic
+cDNA
+scRNA
+TBD
+transcriptome
+Transcriptome
+UMI
+UMIs
