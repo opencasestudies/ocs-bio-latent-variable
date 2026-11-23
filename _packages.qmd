@@ -263,7 +263,7 @@ import statsmodels.formula.api as smf
 
 Package | Use
 ------- | ---
-[`anndata`](https://anndata.readthedocs.io/){target="_blank"} | Read and write AnnData `.h5ad` files
+[`anndata`](https://anndata.scverse.org/en/stable/){target="_blank"} | Read and write AnnData `.h5ad` files
 [`pandas`](https://pandas.pydata.org/){target="_blank"} | Summarize metadata, pattern tables, and directionality outputs
 [`numpy`](https://numpy.org/){target="_blank"} | Matrix and numerical operations
 [`scipy`](https://scipy.org/){target="_blank"} | Sparse matrix handling and statistical summaries
