@@ -66,7 +66,9 @@ See the following example from a previous case study (prior to Motivation sectio
 GitHub repository
 ::::
 ::::{.inner_block}
-To access the GitHub repository for this case study see here: {LINK}
+The source files for this case study are available in the [opencasestudies/ocs-bio-latent-variable GitHub repository](https://github.com/opencasestudies/ocs-bio-latent-variable){target="_blank"}.
+
+The repository contains the Quarto case-study files, scripts, figures, and GitHub-safe teaching artifacts needed for the main learner path. Optional large files for full local reproduction are documented separately and are not required to follow the rendered case study.
 ::::
 :::
 
