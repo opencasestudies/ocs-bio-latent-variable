@@ -83,11 +83,18 @@ If the data isn't in the main github repository, be sure to describe and link to
 Keywords
 ::::
 ::::{.inner_block}
-* **Keyword 1**: Brief description
-* **Keyword 2**: Short definition
-* **Keyword 3**: Quick note 
-* ...
-* **Keyword n**: Small background
+* Systemic lupus erythematosus
+* IFN-beta stimulation
+* Peripheral blood mononuclear cells (PBMCs)
+* Single-cell RNA-seq
+* CoGAPS
+* Bayesian non-negative matrix factorization
+* Latent expression patterns
+* Model rank selection
+* Interferon-stimulated genes
+* Gene-expression directionality
+* R and Python reproducible workflows
+* Reproducible biomedical data science
 
 <!-- Note that keywords should be the types of words that you'd use for a conference abstract or grant submission; focus on the emerging tech or best practice that is being covered as well as the specific part of the task/analysis/visualization that is being shown. Just a quick way to overview what skills/topics are part of the case study -->
 
