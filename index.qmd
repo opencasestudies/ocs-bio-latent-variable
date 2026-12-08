@@ -1,18 +1,21 @@
 ---
-title: "**Biomedical Open Case Studies: {Fill In Title}**"
+title: "**Biomedical Open Case Studies: Finding latent immune-response programs in single-cell RNA-seq with CoGAPS**"
 lightbox: true
 bibliography: 
   main: resources/references.bib
   motivational: resources/motivational_refs.bib
 include-sections:
-  stat-los: false
+  stat-los: true
   lo-map: true
   data-import: true
-  data-exploration: false
+  data-exploration: true
   data-wrangling: true
   data-viz: true
   data-analysis: true
   main-q-table: true
+execute:
+  warning: false
+  message: false
 ---
 
 <!--
@@ -107,6 +110,8 @@ The following css code enables the tabset sections to have light yellow by defau
 :::
 
 {{< include _suggested_hw.qmd >}}
+
+{{< include _full_reproduction_guide.qmd >}}
 
 {{< include _additional_info.qmd >}}
 
