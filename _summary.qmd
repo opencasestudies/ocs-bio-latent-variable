@@ -1,52 +1,68 @@
 # **Summary**
 ***
+
 ## **Synopsis**
 ***
 
-<!--
-briefly recap everything that was covered in the case study from the motivation to the data analysis.
-Highlight conclusions made as well as limitations or future work to be done.
--->
+In this case study, we used a processed PBMC single-cell RNA-seq dataset with control and IFN-beta stimulated cells to learn how a latent-variable method can reveal transcriptional programs that cut across cell-type labels.
 
-<!--
-Connect back to the main questions and what answers the analysis might have
--->
+We inspected the processed single-cell object, summarized condition and cell-type metadata, prepared a genes x cells CoGAPS input, and loaded selected R-primary CoGAPS artifacts. The rank `K = 6` was selected before the main learner workflow using a limited model-selection sweep and follow-up pattern-structure comparison. Learners do not need to run that sweep to complete the case study.
 
-***
+The strongest stimulation-associated program in the selected R K6 model is the IFN-associated pattern, labeled `Pattern4` in that run. It is anchored by canonical interferon-stimulated genes, including `ISG15`, `ISG20`, `IFI6`, `IFIT3`, `IFIT1`, `MX1`, `IFIT2`, `IRF7`, `OAS1`, `PLSCR1`, and `BST2`.
+
+We also performed a targeted directionality check because CoGAPS pattern weights do not by themselves indicate whether genes are up or down in stimulation. In the selected R K6 analysis, 14 of the top 15 IFN-associated pattern genes were up in IFN-beta stimulation, while `FTH1` was down.
+
+The IFN-associated pattern activity appears broad across PBMC cell types, supporting an activity-like IFN-response interpretation. Other patterns have interpretable gene anchors, such as myeloid and antigen-presentation genes, but those secondary interpretations should remain more cautious.
 
 ## **Summary Plot**
 ***
 
-<!--
-construct a plot here that summarizes the conclusions found in the data, if applicable
-(connecting to a main question if possible)
--->
+![](img/ifn_pattern_by_celltype_split_condition.png){fig-alt="Boxplots of selected R K6 IFN-associated CoGAPS pattern activity across PBMC cell types, split by control and IFN-beta stimulated conditions." width=800 .lightbox}
+
+## **Main Questions Revisited**
+***
+
+Question | Current answer | Caveat
+-------- | -------------- | ------
+What latent transcriptional programs are present? | The selected `K = 6` model contains six patterns, including a strong IFN-associated pattern and several compartment-linked candidates. | Not every pattern has a settled biological label.
+Can CoGAPS distinguish stimulation activity from cell-type-linked structure? | The IFN-associated pattern is consistent with a broad activity-like IFN program, while other patterns are more compartment-linked. | This is descriptive interpretation, not formal validation of all patterns.
+Which genes define the strongest IFN-associated pattern? | The IFN-associated pattern is anchored by canonical interferon-stimulated genes. | Enrichment analysis would strengthen the final biological claim.
+Are those genes up or down in stimulation? | Most top IFN-associated pattern genes are up in stimulation; `FTH1` is down. | This is targeted directionality, not genome-wide differential expression.
+How does the IFN-associated pattern vary across cell types? | It is broad but non-uniform across PBMC cell types. | Cell-type differences are descriptive unless additional donor-aware inference is added.
+
+***
 
 ## **Decision Point Map**
-***
 
+***
+ 
 <!--
+
 Use google slides to make a decision point map (use a separate google slide deck just for this slide). Link the decision points in your decision point map to decision point boxes throughout the case study (see the data import section for an example of a decision point box with an anchor above the box for linking). Download the decision point map as a pdf and add it to team's Google Drive, setting the sharing link such that anyone with the link can view the file. Copy and paste the URL, replacing the `src` option below. However, for that link, replace the "view?usp=drive_link" or equivalent part at the end of the URL with "preview". Adjust the "height" parameter to fit the size of your decision map. Otherwise the iframe will need to be scrolled, displaying only portions or bands of the image. Adjust the "border-top" size as well/as needed to make the border more even. This example is based on the version control decision point map, also see [this example](https://docs.google.com/presentation/d/1VvmzKWBNHWQZW7XkDh1X43Zjhf7eEBMGYr3ac_80sCA/edit?slide=id.p#slide=id.p) from the containers case study with a different format.
-
-
+ 
+ 
 -->
-
+ 
 Example with links to decision points
-
+ 
 ```{=html}
-  <iframe src="https://drive.google.com/file/d/1kRFkqARG0TRLld9-K6UrT6P0OuG3dYyE/preview" width="100%" height="400px" allow="autoplay" style="border: none; border-top: 10px solid #000000"></iframe>
-```
+<iframe src="https://drive.google.com/file/d/1kRFkqARG0TRLld9-K6UrT6P0OuG3dYyE/preview" width="100%" height="400px" allow="autoplay" style="border: none; border-top: 10px solid #000000"></iframe>
 
+```
+ 
 Testing longer format
-
+ 
 ```{=html}
-  <iframe src="https://drive.google.com/file/d/15dY2OpEERZ0ZXJBGhSIKVtraMpmS-qBh/preview" width="100%" height="550px" allow="autoplay" style="border: none; border-top: 10px solid #000000"></iframe>
-```
+<iframe src="https://drive.google.com/file/d/15dY2OpEERZ0ZXJBGhSIKVtraMpmS-qBh/preview" width="100%" height="550px" allow="autoplay" style="border: none; border-top: 10px solid #000000"></iframe>
 
+```
+ 
 Testing another longer format
-
+ 
 ```{=html}
-  <iframe src="https://drive.google.com/file/d/1fx_a4PYxUCUtE0heuNSdOCJMA_aUC4SX/preview" width="100%" height="535px" allow="autoplay" style="border: none; border-top: 10px solid #000000"></iframe>
-```
+<iframe src="https://drive.google.com/file/d/1fx_a4PYxUCUtE0heuNSdOCJMA_aUC4SX/preview" width="100%" height="535px" allow="autoplay" style="border: none; border-top: 10px solid #000000"></iframe>
 
+```
+ 
 ***
+ 
