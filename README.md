@@ -1,133 +1,120 @@
-# Bio-OCS Quarto Template
+# Bio-OCS CoGAPS PBMC Case Study Draft
 
-This is a template for creating websites from qmd files hosted on GitHub with three helpful automations following a pull request to the repository:
+This is a first-draft Bio-OCS/OTTR Quarto project for a case study on latent immune-response programs in PBMC single-cell RNA-seq using CoGAPS.
 
-- Spelling check
-- Broken link check
-- Website rendering.
+The project was created from the Bio-OCS latent-variable template and filled with draft content based on the local CoGAPS sweep, chosen model, and reviewer-triggered pattern-gene directionality analysis.
 
-This is all supported by the OTTR Template, specifically the [OTTR Quarto Web](https://github.com/ottrproject/OTTR_Quarto_Website) version.
+## Draft Status
 
-- Check for spelling errors more intensively than RStudio and allow you to add words to the dictionary
-- Check for broken links - you will be warned about broken links
-- Automatic rendering of the website for previewing before merges
-- Automatic rendering of the website upon merging to main
-- Docker images that can be customized.
+This is not yet a publication-ready case study. It is a full first draft intended for review, revision, and rendering tests.
 
-This specific template sets up the style and content template for Biomedical Open Case Studies (Bio-OCS).
+Known items to finalize:
 
-## Repository Structure + Checklist for files to update when using the template
+- repository landing page and public documentation polish for `https://github.com/opencasestudies/ocs-bio-latent-variable`
+- author list and citation text
+- package/environment instructions beyond the current OpenMP runtime image `othomas2/pycogaps-runtime-guide:0.3.0`
+- final policy for distributing optional full model objects separately from lightweight GitHub artifacts
+- final decision about mentioning dengue in the motivation
+- optional enrichment analysis for the selected K6 IFN-associated pattern and secondary stimulation-associated pattern
+- final GitHub Actions policy for lightweight-versus-full rendering
 
-### Style and Configuration
+## Main Learner Path
 
-* _quarto.yml -- Configurations for how the rendered website will look.
-  * [ ] Update the title on line 6
-  * [ ] Replace the Google analytics tracking ID ("G-XXXXXXXXXX") with the appropriate Bio_OCS case study specific tracking ID on line 17
-  * [ ] Update the GitHub Repository link to point to the specific open case studies repository instead of the template
-    * [ ] line 11
-    * [ ] line 28
+The default learner workflow is:
 
-* [ ] Verify that within the content `.qmd` files, `***` is used for spacing lines under Level 1 (`#`) and Level 2 (`##`) section headers only.
-* [ ] Verify that within the content `.qmd` files, `***` is used for spacing lines at the end of sections that start with a Level 1 (`#`) section header before the next section with a Level 1 (`#`) section header (.e.g., at the end of the `_data_import.qmd` file. 
+1. load `data/processed/input/preprocessed_cells_hvg3000.h5ad`
+1. inspect metadata, condition balance, cell types, and sparsity in R, with Python shown in a parallel tab
+1. load or construct the CoGAPS input
+1. load selected R `K = 6` sparse-on CoGAPS artifacts
+1. extract gene weights and cell activities
+1. interpret the selected K6 IFN-associated pattern as the main IFN-associated program
+1. inspect pattern-gene directionality
+1. summarize the IFN-associated pattern across cell types
 
-The rest of these files will largely not need updated though a brief description of what each contains is provided.
+The full SLURM sweep is documented only as optional instructor/advanced material.
 
-* `_bibliography.qmd` -- Automatically adds the references that are included in `resources/references.bib` and referenced within the content `.qmd` files.
-* `_glossary_table.qmd` -- Automatically builds the glossary table for **all** terms that are included in the `glossary.yml` file whether they are defined with the `{{< glossary term >}}` syntax within the content or not.
-* `styles.css` -- Defines HTML elements. This includes the style of the general website, the main image, custom boxes and expandable boxes, the frontmatter tabs, and `<details>` click-to-expand boxes.
-* `assets/auto-add-ai-disclaimer.lua` -- This is a lua filter that during rendering automatically adds an AI use disclaimer (defined within the lua filter) as a column margin note next to AI boxes (the element `.ai_box` element defined `styles.css`).
-* `assets/expandable-boxes.lua` -- This is a lua filter that converts custom Quarto divs into styled expandable HTML boxes and optionally adds an AI use disclaimer as a column margin note next to the `ai-considerations` box. 
-* `assets/ai-disclaimer-sync.js` -- Shows or hides the AI use disclaimer based on whether the associated `ai-considerations` box is open or closed.
-* `assets/img-hovertext.html` -- Duplicates alt text for images as hover text.
-* `_brand.yml` -- Logo and favicon definition.
-* `config_automation.yml`	-- Configurations for the OTTR Template automations. Update this file to toggle spelling or url check as well as minimum errors allowed for those checks or to update the docker image.
+## Dual-language result layout
 
-*To update the docker image*, replace the `rendering-docker-image:` option in `config_automation.yml` to the docker image that has the packages you need.
-* `jhudsl/base_ottr:main` is the default and works for most tidyverse/R needs
-* `jhudsl/ottr_python:main` should meet basic python needs
-* `jhudsl/ottr_ml:main` should meet most machine learning with python needs
-* Developing `jhudsl/ottr_ocs_py` (`dev` tag not `main`) because working with h5 files needs a dependency that `jhudsl/ottr_python` doesn't have and h5 files are common in bioinformatics
-* Additional docker images that work within the OTTR framework can be found here: https://github.com/ottrproject/ottr-docker/tree/main
-* For specific needs within the OCS organization, let Kate Isaac (`@kweav` on GitHub) know and an image can be developed to your specifications.
+The repository now distinguishes R-primary and Python-parallel saved results:
 
-### Directories
+- `data/processed/selected_model_k6/r/` for the selected R K6 sparse-on artifacts used by the main learner path
+- `data/processed/selected_model_k6/python/` for selected K6 Python/PyCoGAPS-compatible artifacts used in the second tab
+- older `data/results_python/`, `data/results_r/`, and `data/results/` folders for K7 reference or compatibility artifacts
 
-* `data/`: Raw, imported, and wrangled datasets. `raw/pm25_data.csv`, `imported/pm25_data_imported.rda`, and `wrangled_data.csv` are template files that can be removed or overwritten by case study repositories.
-* `assets/`: Template images such as the logo or icons.
-* `img/`: This is where images should go for the case study background, motivation, etc.
-  - [ ] Replace the `mainplot.png` from the template with your main plot
-  - [ ] Add any additional case study specific (non-template) images in this directory
-* `resources/`: Files related to OTTR checks (e.g., dictionary and a file of URLs to exclude/ignore from checking.). **Includes the `references.bib` file for overall citations and `motivational_refs.bib` for motivating resource specific citations.**
-* `extensions/`: Files associated with the glossary and multibib extensions that support some extended styling / functionality.
-* `.github/`: workflow files supporting the OTTR template automations
-* `docs/`: the rendered files that GitHub pages will use -- refreshed through OTTR template automations.
+The R and Python outputs should be treated as parallel implementations rather than guaranteed numerically identical objects. Pattern labels are run-specific; the selected R K6 IFN-associated pattern is `Pattern4`, while the selected Python K6 output labels the corresponding signal `Pattern5`.
 
+## Lightweight Render Path
 
-### Content
+The repository supports a lightweight render mode for GitHub or classroom contexts where full CoGAPS model files are not available:
 
-For the overall content of the Open Case Study, each portion of the case study is split into individual `.qmd` files. They are included in order within the `index.qmd` file. Certain case studies will not have every component, and so we can toggle those on and off using short code and header booleans.  This is mostly for others using our case studies to teach, as they might want to have a version that only has part of the case study.  For our core team, we will likely have all components for our case studies. Below is a list of all of the sub-component `.qmd` files in checklist form. Besides the listed changes below, `index.qmd` should not need updated.
+- optional R full model: `data/processed/selected_model_k6/r/cogaps_K6_seed2_iter2000.rds`
+- optional Python full model: `data/processed/selected_model_k6/python/cogaps_K6_seed2_iter2000.h5ad`
+- optional Python dense input: `data/processed/input/cogaps_input_genesxcells_hvg3000_float64.h5ad`
 
-* [ ] `index.qmd`
-  * [ ] Update Case Study Title
-  * [ ] Update any header booleans for section inclusion or add additional short code content-hidden sections as necessary
-* [ ] _main_image.qmd
-  * Provides an example of including images from Google slides
-  * [ ] Switch out the link to the Google slide to be the link to the case study main plot.
-* [ ] _ocs_frontmatter.qmd
-  * Provides an example of including images a white tabset section that isn't yellow
-* [ ] _cite.qmd
-* [ ] _motivation.qmd
-  * Provides an example of including images with Quarto (including those that you can click to open in a larger preview)
-  * Provides an example of a custom definition box
-  * Provides an example of citing a reference
-  * Provides examples of using the glossary extension to define terms
-  * Provides an example of labeling a code chunk with the filename of where that code is from
-  * [ ] Verify that you have referenced each motivating reference / resource within this section
-* [ ] _motivational_refs.qmd
-  * [ ] Need to update the `addNoteBefore` function calls at the bottom of the file based on references in `resources/motivational_refs.bib`. Follow instructions at the top of the file to make sure citations are added to the box created by this file.
-* [ ] _main_question.qmd
-* [ ] _los.qmd
-  * [ ] _data_science_los.qmd
-  * [ ] _statistical_los.qmd
-  * [ ] _biological_los.qmd
-* [ ] _packages.qmd
-* [ ] _context.qmd
-  * Provides an example of including a video with Quarto
-* [ ] _data_description.qmd
-* [ ] _limitations.qmd
-* [ ] _bioethics.qmd
-* [ ] _data_import.qmd
-  * Provides an example of a custom expandable decision point box 
-    * All custom expandable boxes can include `<details>` click-to-expand boxes, tab sets, and code
-    * All custom expandable boxes can be included within `<details>` click-to-expand boxes 
-    * Custom expandable boxes cannot be included within other custom expandable boxes
-* [ ] _data_exploration.qmd
-* [ ] _data_wrangling.qmd
-  * Provides an example of a click-to-expand box
-  * Provides an example of including code annotations with Quarto
-  * Provides an example of a custom expandable troubleshooting box 
-* [ ] _data_visualization.qmd
-  * Provides an example of a click-to-expand box with basic styling
-* [ ] _data_analysis.qmd
-  * Provides an example of using a column margin note with Quarto
-  * Provides an example of a custom question opportunity box
-  * Provides an example of a custom expandable AI box
-    * The AI box will include an AI disclaimer that will appear when the box is opened
-    * The AI disclaimer cannot be used within `<details>` click-to-expand boxes, if you need to put an AI box within a click-to-expand box, use `:::{.ai-considerations .no-disclaimer}` to suppress the disclaimer
-  * Provides an example of a custom expandable reproducibility consideration box
-* [ ] _summary.qmd
-  * Includes the main plot again with a summary of the case study
-  * Provides a decision point map that summarizes decisions made throughout the case study (and links to decision point boxes)
-* [ ] _suggested_hw.qmd
-* [ ] _additional_info.qmd
-* [ ] _acknowledgements.qmd
-* [ ] glossary.yml: stores terms to be defined where users can click on the term and see the definition.
+When those larger files are absent, the case study falls back to smaller exported pattern artifacts so the main interpretation sections can still render. The R-primary cooking-show artifacts are:
 
+- `data/processed/selected_model_k6/r/cogaps_K6_seed2_iter2000.metrics.json`
+- `data/processed/selected_model_k6/r/pattern_gene_weights.tsv.gz`
+- `data/processed/selected_model_k6/r/pattern_cell_activities.tsv.gz`
+- `data/processed/selected_model_k6/r/pattern_cell_activities_with_metadata.csv.gz`
+- `data/processed/selected_model_k6/r/pattern_top_genes.csv`
+- `data/processed/selected_model_k6/r/pattern_correlations.csv`
+- `data/processed/selected_model_k6/r/pattern_activity_by_celltype_condition.csv`
+- `data/processed/selected_model_k6/r/pattern_activity_by_replicate_condition.csv`
+- `data/processed/selected_model_k6/r/pattern_summary.csv`
+- `data/processed/selected_model_k6/r/pattern_gene_directionality_global.csv`
+- `data/processed/selected_model_k6/r/pattern_gene_directionality_by_celltype.csv`
+- `data/processed/selected_model_k6/r/pattern_direction_summary.csv`
+- additional R directionality support files such as `pattern_top_genes_directionality.csv`,
+  donor-pair directionality tables, pseudobulk count tables, and a small heatmap PNG
 
-* [ ] **Verify**
-  * [ ] Every image ....
-    * [ ] has accompanying alt text (using `{fig-alt=""}`)
-    * [ ] has lightbox capability enabled (using `{.lightbox}`) so that images can be opened in a larger preview
+The parallel Python implementation keeps the same full-or-lightweight pattern using `data/processed/selected_model_k6/python/`.
+Its full `.h5ad` result and dense genes x cells input are optional local artifacts, not GitHub-required files. When they are absent, the Python tabs load the smaller exported pattern matrices and summaries from `data/processed/selected_model_k6/python/`, just as the R tabs load the smaller R exports from `data/processed/selected_model_k6/r/`.
+
+## Important Data Files
+
+| Path | Purpose |
+| --- | --- |
+| `data/artifact_manifest.json` | GitHub-safe and optional-local artifact inventory |
+| `data/processed/input/preprocessed_cells_hvg3000.h5ad` | Processed cells x genes AnnData |
+| `data/processed/input/cogaps_input_genesxcells_hvg3000_float64.h5ad` | Optional Python genes x cells CoGAPS input |
+| `data/processed/selected_model_k6/r/cogaps_K6_seed2_iter2000.metrics.json` | Selected R K6 sparse-on model metadata |
+| `data/processed/k_selection/phase1b_lowerk_long_summary.csv` | Sweep summary used for rank justification |
+| `data/processed/selected_model_k6/r/pattern_gene_weights.tsv.gz` | Selected R K6 lightweight gene-weight (`A`) matrix |
+| `data/processed/selected_model_k6/r/pattern_cell_activities.tsv.gz` | Selected R K6 lightweight cell-activity (`P`) matrix |
+| `data/processed/selected_model_k6/r/pattern_top_genes.csv` | Selected R K6 top genes per pattern |
+| `data/processed/selected_model_k6/r/pattern_correlations.csv` | Selected R K6 pattern correlations with stimulation |
+| `data/processed/selected_model_k6/r/pattern_activity_by_celltype_condition.csv` | Selected R K6 pattern activity summaries by cell type and condition |
+| `data/processed/selected_model_k6/r/pattern_summary.csv` | Selected R K6 compact per-pattern summary for lightweight rendering |
+| `data/processed/selected_model_k6/r/pattern_gene_directionality_global.csv` | Selected R K6 pattern-gene directionality across donors |
+| `data/processed/selected_model_k6/python/pattern_gene_weights.tsv.gz` | Python K6 lightweight gene-weight matrix |
+| `data/processed/selected_model_k6/python/pattern_cell_activities.tsv.gz` | Python K6 lightweight cell-activity matrix |
+| `data/processed/selected_model_k6/python/pattern_top_genes.csv` | Python K6 top genes per pattern |
+| `data/processed/selected_model_k6/python/pattern_correlations.csv` | Python K6 pattern correlations with stimulation |
+| `data/processed/selected_model_k6/python/pattern_activity_by_celltype_condition.csv` | Python K6 pattern activity summaries by cell type and condition |
+| `data/processed/selected_model_k6/python/pattern_direction_summary.csv` | Python K6 pattern-gene directionality summary |
+
+## Rendering
+
+From this folder, try:
+
+```bash
+quarto render
+```
+
+This draft uses R-first / Python-second tabbed chunks. The intended local validation environment is the OpenMP-enabled Docker image `othomas2/pycogaps-runtime-guide:0.3.0`, which preinstalls:
+
+- R/Bioconductor `CoGAPS`, `zellkonverter`, `SingleCellExperiment`, and the supporting R packages used by the primary R chunks
+- Python `PyCoGAPS`, `anndata`, `pandas`, `numpy`, `scipy`, `matplotlib`, and Jupyter for the Python chunks
+
+## Scientific Caveats
+
+- The dataset tests IFN-beta stimulation in PBMCs, not direct dengue infection.
+- The selected R K6 IFN-associated pattern is strongly supported by canonical interferon-stimulated genes and directionality.
+- Python and R CoGAPS outputs should be treated as parallel implementations, not as guaranteed numerically identical runs.
+- Secondary patterns should remain cautiously interpreted.
+- Directionality results are targeted to top pattern genes, not genome-wide differential expression.
+- Cell-type differences are descriptive unless additional donor-aware modeling is added.
     
 # Case study specific README template
 
