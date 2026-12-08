@@ -7,7 +7,7 @@ The reference block (specifically the inner_block) should be updated to reflect 
 To cite this case study, please use:
 ::::
 ::::{.inner_block}
-{Fill In Authors}. {(YEAR)}. {github source url}. {Title} {(Version)}.
+Thomas, Oshane O. and Wright, Carrie. (2026). [https://github.com/opencasestudies/ocs-bio-latent-variable](https://github.com/opencasestudies/ocs-bio-latent-variable){target="_blank"}. Finding latent immune-response programs in single-cell RNA-seq with CoGAPS (Version 0.1.0).
 ::::
 :::
 
