@@ -129,11 +129,13 @@ The session information below records the software environment used to render th
 ## R
 
 ```{r}
+options(width = 120)
 if (requireNamespace("sessioninfo", quietly = TRUE)) {
   sessioninfo::session_info()
 } else {
   sessionInfo()
 }
+
 ```
 
 ## Python
@@ -179,7 +181,7 @@ print(
     )
 )
 
-options(width = 120)
 ```
+:::
 
 {{< include _acknowledgements.qmd >}}
