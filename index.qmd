@@ -6,13 +6,11 @@ bibliography:
   motivational: resources/motivational_refs.bib
 include-sections:
   stat-los: true
-  lo-map: true
   data-import: true
   data-exploration: true
   data-wrangling: true
   data-viz: true
   data-analysis: true
-  main-q-table: true
 execute:
   warning: false
   message: false
@@ -55,12 +53,6 @@ The following css code enables the tabset sections to have light yellow by defau
 
 {{< include _los.qmd >}}
 
-::: {.content-hidden unless-meta="include-sections.lo-map"}
-
-{{< include _lo_map.qmd >}}
-
-:::
-
 {{< include _context.qmd >}}
 
 {{< include _data_description.qmd >}}
@@ -102,12 +94,6 @@ The following css code enables the tabset sections to have light yellow by defau
 :::
 
 {{< include _summary.qmd >}}
-
-::: {.content-hidden unless-meta="include-sections.main-q-table"}
-
-{{< include _main_qs_answers_table.qmd >}}
-
-:::
 
 {{< include _suggested_hw.qmd >}}
 
