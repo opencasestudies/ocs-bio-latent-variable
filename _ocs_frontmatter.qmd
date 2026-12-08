@@ -131,3 +131,41 @@ Include bioOCSdata package information once ready/applicable
 -->
 :::
 
+## Prerequisites
+
+:::{.prereq_box}
+::::{.prereq_box_header}
+Prerequisites
+::::
+::::{.inner_block}
+In the main analysis, you will run and interpret supplied code rather than write code from scratch. The Continued Learning exercises offer opportunities to adapt the code and try your own analyses.
+
+You can also read the explanations and code output without installing software.
+
+You can also complete the main analysis without installing R, Python, CoGAPS, or single-cell packages one at a time. A validated Docker image provides the software environment, and the GitHub repository provides the prepared PBMC data, model-selection summaries, and lightweight outputs from the selected CoGAPS models.
+
+To run the code, you should have:
+
+- **Docker installed.** Install Docker Desktop using the official instructions for [Mac](https://docs.docker.com/desktop/setup/install/mac-install/){target="_blank"}, [Windows](https://docs.docker.com/desktop/setup/install/windows-install/){target="_blank"}, or [Linux](https://docs.docker.com/desktop/setup/install/linux/){target="_blank"}. You will confirm your Docker installation during [setup](#check-that-docker-is-ready).
+- **A stable internet connection for the initial setup.** You will download the repository and a Docker image of approximately 4.3 GB. After those files are available locally, most of the main analysis can be completed without repeated large downloads.
+- **A web browser and a Terminal or command prompt.** You will use the browser to read the case study and open RStudio Server. The Terminal is used to start Docker and, when needed, run Python or reproduction scripts. The Packages and Setup section walks through these steps.
+- **Basic familiarity with R or Python; choose one.** You should recognize variables, function calls, data frames, and basic operations for selecting, filtering, grouping, and summarizing rows. The code explanations introduce the functions used.
+- **Basic table and file-path skills.** You should be comfortable reading rows and columns and following a path from a project folder to a data file. The lesson introduces the file formats and data structures as you encounter them.
+- **Introductory biology knowledge.** It helps to know that gene expression can differ across cells and that blood contains several immune-cell populations. No previous experience with lupus, interferon signaling, single-cell RNA-seq, Bayesian modeling, CoGAPS, or this dataset is required. The Motivation and Context sections introduce these topics.
+
+**Computer, storage, and time expectations**
+
+The amount of computing you need depends on how far you want to go. These are practical planning estimates, not strict hardware cutoffs.
+
+| How you plan to use the case study | Practical computer and storage guidance | What to expect |
+|---|---|---|
+| Read the published case study | A current web browser; no Docker or local data required. | You can read the narrative and inspect the displayed results without running code. |
+| Run the main analysis | At least 8 GB of memory; 16 GB is more comfortable. A modern laptop CPU is sufficient, and no GPU is needed. Set aside approximately 8–10 GB of free disk space for the 4.3 GB Docker image, the approximately 150 MB repository, and temporary outputs. | Most steps load prepared files, summarize tables, or draw figures. They should finish in seconds to a few minutes rather than fitting CoGAPS from the beginning. |
+| Attempt full local reproduction | At least 16 GB of memory is recommended; 32 GB provides more room for the dense Python input and intermediate copies. Four or more CPU cores are useful for the multithreaded R model. Set aside approximately 15–20 GB of free disk space for the Docker image, roughly 1.2 GB of optional large inputs and model objects, logs, and regenerated outputs. | Preprocessing and model fitting take longer. Recorded selected-model runs took tens of minutes, but runtime depends strongly on hardware, Docker settings, and whether your computer uses architecture emulation. |
+| Recreate the full rank sweep | Access to a Slurm-based high-performance computing system and familiarity with job arrays. | This is not required for either the main analysis or full local reproduction. The included sweep summaries are sufficient for the model-selection lesson. |
+
+On Apple silicon computers, the validated `linux/amd64` image may run through emulation. The main analysis should still be practical, but a full model refit can be slower than on native Linux hardware. If Docker Desktop limits its available memory or disk space, increase those limits before attempting full reproduction.
+
+For most readers, the main analysis is the right place to start. You do **not** need a high-performance computing cluster, the full rank sweep, or the large saved model objects. The optional [Full Reproduction Guide](#full-reproduction-guide) is available when you are ready to inspect how the included files were created or rerun selected stages yourself.
+::::
+:::
