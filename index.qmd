@@ -1,6 +1,9 @@
 ---
 title: "**Biomedical Open Case Studies: Finding latent immune-response programs in single-cell RNA-seq with CoGAPS**"
-bibliography: resources/references.bib
+lightbox: true
+bibliography: 
+  main: resources/references.bib
+  motivational: resources/motivational_refs.bib
 include-sections:
   stat-los: true
   data-import: true
@@ -14,6 +17,7 @@ execute:
 ---
 
 <!--
+  Update above to exclude optional or new sections by changing from true to false.
   Update the various qmd documents below with each component of a Bio-OCS case study.
   Besides filling in the title in the header of this document, no other changes should be necessary within this file.
   Use the `include-sections` within the header to toggle section inclusion/exclusion as needed.
@@ -21,12 +25,29 @@ execute:
   Examples in the documentation range from including images and videos to including margin notes, annotating code, and linking within a document.
 -->
 
+<!-- 
+The following css code enables the tabset sections to have light yellow by default and white if we use .white when we initiate it. The disclaimer tabset section in the frontmatter shows how to change the background to white. Note that this needs to be done here in the index qmd files, not the css file, as quarto overrides it otherwise. So please do not remove the css code below. 
+-->
+
+```{css, echo = FALSE}
+.panel-tabset .tab-content{
+  background-color: lightyellow;
+```
+
+```{css, echo = FALSE}
+.panel-tabset.white .tab-content{
+  background-color: white;
+```
+
 {{< include _main_image.qmd >}}
 
 {{< include _ocs_frontmatter.qmd >}}
 
+\
 
 {{< include _motivation.qmd >}}
+
+{{< include _motivational_refs.qmd >}}
 
 {{< include _main_question.qmd >}}
 
@@ -94,11 +115,13 @@ The session information below records the software environment used to render th
 ## R
 
 ```{r}
+options(width = 120)
 if (requireNamespace("sessioninfo", quietly = TRUE)) {
   sessioninfo::session_info()
 } else {
   sessionInfo()
 }
+
 ```
 
 ## Python
@@ -143,8 +166,8 @@ print(
         border=0,
     )
 )
-```
 
+```
 :::
 
 {{< include _acknowledgements.qmd >}}
